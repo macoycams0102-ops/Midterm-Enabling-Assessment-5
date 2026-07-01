@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMSFITNESSHUM // Elite Fitness & Health Kiosk</title>
+    <!-- Tamang Google Fonts Links para sa Kiosk Design -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" >
+    <style>
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #121620;
+            --bg-input: #07090d;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --neon-green: #39ff14;
+            --neon-blue: #00f0ff;
+            --neon-orange: #ff9900;
+            --neon-red: #ff3333;
+            --border: #22293a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(57, 255, 20, 0.05) 0%, transparent 40%);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        header h1 span {
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .kiosk-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+        }
+
+        h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            border-radius: 2px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        input, select {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+            background-color: #0d111a;
+        }
+
+        input::placeholder {
+            color: #4b5563;
+        }
+
+        .btn-submit {
+            grid-column: span 2;
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon-green), #1baf02);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(57, 255, 20, 0.2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(57, 255, 20, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Results Panel Layout */
+        .result-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.5s ease;
+            border: 1px solid var(--border);
+        }
+
+        .result-card.hidden-initial {
+            opacity: 0.2;
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .badge {
+            align-self: flex-start;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #000;
+            background-color: var(--text-muted);
+        }
+
+        .user-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .metrics-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-tile {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-tile .title {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .metric-tile .number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+        }
+
+        .rec-box {
+            background: rgba(255, 255, 255, 0.01);
+            border-left: 4px solid var(--neon-blue);
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 30px;
+        }
+
+        .rec-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .rec-box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .kiosk-container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .btn-submit { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CAMS<span>FITNESSHUM</span></h1>
+        <p>Advanced Gym Fitness Assessment Kiosk</p>
+    </header>
+
+    <main>
+        <div class="kiosk-container">
+            <div class="glass-card">
+                <h2>Assessment Profile</h2>
+                <form id="kioskForm" class="form-grid">
+                    
+                    <div class="input-group full-width">
+                        <label for="fullName">Buong Pangalan (Full Name)</label>
+                        <input type="text" id="fullName" data-name="Full Name" placeholder="Juan Dela Cruz" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userAge">Edad (Age)</label>
+                        <input type="number" id="userAge" data-name="Age" min="14" max="90" placeholder="25" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userSex">Kasarian (Sex)</label>
+                        <select id="userSex" data-name="Sex" required>
+                            <option value="">Pumili...</option>
+                            <option value="Male">Lalaki (Male)</option>
+                            <option value="Female">Babae (Female)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userWeight">Timbang / Weight (kg)</label>
+                        <input type="number" id="userWeight" data-name="Weight" min="30" max="250" step="0.1" placeholder="70" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userHeight">Taas / Height (cm)</label>
+                        <input type="number" id="userHeight" data-name="Height" min="100" max="250" placeholder="170" required>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="fitnessGoal">Pangunahing Goal sa Gym (Fitness Goal)</label>
+                        <select id="fitnessGoal" data-name="Fitness Goal" required>
+                            <option value="">Pumili ng Goal...</option>
+                            <option value="Fat Loss">Magbawas ng Timbang (Fat Loss & Toning)</option>
+                            <option value="Muscle Gain">Magpalaki ng Muscle (Muscle & Strength Gain)</option>
+                            <option value="Endurance">Stamina at Endurance (Cardio & Conditioning)</option>
+                            <option value="General Health">Kalusugan at Flexibility (General Health)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="activityLevel">Kasalukuyang Activity Level</label>
+                        <select id="activityLevel" data-name="Activity Level" required>
+                            <option value="">Pumili...</option>
+                            <option value="Sedentary">Sedentary (Walang workout / Office job)</option>
+                            <option value="Moderate">Moderate (Nag-eehersisyo 1-3 araw/linggo)</option>
+                            <option value="Active">Highly Active (Matindi ang workout 4+ araw/linggo)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Suriin ang Aking BMI & Profile</button>
+                </form>
+            </div>
+
+            <div id="resultPanel" class="glass-card result-card hidden-initial">
+                <div>
+                    <div id="statusBadge" class="badge">Awaiting Data</div>
+                    <div class="user-title">Hi, <span id="displayClientName">Athlete</span>!</div>
+                    
+                    <div class="metrics-display">
+                        <div class="metric-tile">
+                            <span class="title">Iyong BMI</span>
+                            <span id="displayBmi" class="number">0.0</span>
+                        </div>
+                        <div class="metric-tile">
+                            <span class="title">Gym Program Tier</span>
+                            <span id="displayGoalCode" class="number" style="color: var(--neon-green);">--</span>
+                        </div>
+                    </div>
+
+                    <div class="rec-box" id="recBorderBox">
+                        <h4>Personalized Gym Matrix & Guide:</h4>
+                        <p id="displayRecommendation">Mangyaring sagutan at i-submit ang form sa kaliwa upang ma-calculate ang iyong customized fitness metrics at workspace programs.</p>
+                    </div>
+                </div>
+
+                <div class="sync-status">
+                    <div id="statusIndicatorDot" class="status-dot"></div>
+                    <span id="statusMessageText">Kiosk Standby State</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CAMSFITNESSHUM Performance Architecture. Department of Campus Physical Health.</p>
+    </footer>
+
+    <script>
+        // PALITAN ANG URL SA IBABA GAMIT ANG IYONG APPS SCRIPT WEB APP URL
+        const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxIfdTnXMfWoWbbLGNfezW_11svDbOjrNWZYgRNkHoWBXi62DYuIGAK6kWr_WVu6Yd0/exec";
+
+        document.getElementById('kioskForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const formInputsArray = ['fullName', 'userAge', 'userSex', 'userWeight', 'userHeight', 'fitnessGoal', 'activityLevel'];
+            let isFormValid = true;
+            let missingFieldsLogs = "";
+
+            formInputsArray.forEach(function(fieldId) {
+                const element = document.getElementById(fieldId);
+                if (!element.value.trim()) {
+                    isFormValid = false;
+                    missingFieldsLogs += "• " + element.getAttribute('data-name') + " ay kinakailangan.\n";
+                }
+            });
+
+            const clientName = document.getElementById('fullName').value.trim();
+            const clientAge = parseInt(document.getElementById('userAge').value);
+            const clientSex = document.getElementById('userSex').value;
+            const clientWeight = parseFloat(document.getElementById('userWeight').value);
+            const clientHeightCm = parseFloat(document.getElementById('userHeight').value);
+            const clientGoal = document.getElementById('fitnessGoal').value;
+            const clientActivity = document.getElementById('activityLevel').value;
+
+            if (!isFormValid) {
+                alert("May mga kulang na field:\n" + missingFieldsLogs);
+                return;
+            } else if (clientAge < 14 || clientAge > 90) {
+                alert("Paumanhin! Ang gym kiosk application na ito ay para lamang sa edad 14 hanggang 90 taong gulang.");
+                return;
+            } else if (clientWeight <= 30 || clientHeightCm <= 100) {
+                alert("Maling Sukat! Mangyaring maglagay ng tamang timbang at taas.");
+                return;
+            }
+
+            const heightInMeters = clientHeightCm / 100;
+            const computedBmiScore = +(clientWeight / (heightInMeters * heightInMeters)).toFixed(1);
+
+            let bmiCategoryText = "";
+            let colorPaletteTheme = "";
+            let interactivePlanDescription = "";
+
+            switch (true) {
+                case (computedBmiScore < 18.5):
+                    bmiCategoryText = "Underweight / Hypertrophy Core";
+                    colorPaletteTheme = "#00f0ff";
+                    interactivePlanDescription = "Ang iyong BMI ay nagpapakita na ikaw ay Underweight. Ang pangunahing pokus mo sa gym ay Muscle Hypertrophy o pagpapalaki ng muscle mass sa pamamagitan ng progressive heavy weight training at pagkain ng calorie surplus.";
+                    break;
+                
+                case (computedBmiScore >= 18.5 && computedBmiScore < 25.0):
+                    bmiCategoryText = "Normal / Athletic Prime";
+                    colorPaletteTheme = "#39ff14";
+                    interactivePlanDescription = "Binabati kita! Normal at napaka-healthy ng iyong timbang. Inirerekomenda namin ang isang balanced program: Strength training 3-4 beses sa isang linggo at katamtamang cardio upang mapanatili ang iyong magandang body composition.";
+                    break;
+                
+                case (computedBmiScore >= 25.0 && computedBmiScore < 30.0):
+                    bmiCategoryText = "Overweight / Recomp Circuit";
+                    colorPaletteTheme = "#ff9900";
+                    interactivePlanDescription = "Ikaw ay nasa Overweight category. Tamang-tama ang pagsisimula mo sa gym! Ang pinakamagandang diskarte para sa iyo ay 'Body Recomposition' — sabay na pagpapatigas ng muscle at pagsunog ng taba gamit ang High-Intensity Resistance Circuits.";
+                    break;
+                
+                default:
+                    bmiCategoryText = "Obese / Metabolic Foundation";
+                    colorPaletteTheme = "#ff3333";
+                    interactivePlanDescription = "Ikaw ay kasalukuyang nasa Obese classification. Huwag mag-alala, ang gym ang tamang lugar para sa pagbabago! Magpopokus tayo sa low-impact exercises upang maprotektahan ang iyong mga kasukasuan (joints), kasabay ng gabay sa metabolic conditioning.";
+            }
+
+            updateKioskDashboardUI(clientName, computedBmiScore, bmiCategoryText, interactivePlanDescription, colorPaletteTheme, clientGoal);
+
+            saveRecordToGoogleSheets({
+                name: clientName,
+                age: clientAge,
+                sex: clientSex,
+                weight: clientWeight,
+                heightCm: clientHeightCm,
+                bmi: computedBmiScore,
+                category: bmiCategoryText,
+                goal: clientGoal,
+                activity: clientActivity
+            });
+        });
+
+        function updateKioskDashboardUI(name, bmi, category, description, color, goal) {
+            const panel = document.getElementById('resultPanel');
+            const badge = document.getElementById('statusBadge');
+            const bmiText = document.getElementById('displayBmi');
+            const goalCodeText = document.getElementById('displayGoalCode');
+            const borderBox = document.getElementById('recBorderBox');
+
+            panel.classList.remove('hidden-initial');
+            panel.style.borderColor = color;
+
+            badge.innerText = category;
+            badge.style.backgroundColor = color;
+            badge.style.color = "#000";
+            badge.style.boxShadow = `0 0 20px ${color}`;
+
+            bmiText.innerText = bmi;
+            bmiText.style.color = color;
+
+            goalCodeText.innerText = goal === "Fat Loss" ? "FL" : goal === "Muscle Gain" ? "MG" : goal === "Endurance" ? "ED" : "GH";
+            goalCodeText.style.color = color;
+
+            borderBox.style.borderColor = color;
+            document.getElementById('displayClientName').innerText = name;
+            document.getElementById('displayRecommendation').innerText = description;
+        }
+
+        function saveRecordToGoogleSheets(dataPayload) {
+            const dot = document.getElementById('statusIndicatorDot');
+            const message = document.getElementById('statusMessageText');
+
+            dot.style.backgroundColor = "var(--neon-blue)";
+            message.innerText = "Ipinapadala ang data sa Sheets...";
+            message.style.color = "var(--neon-blue)";
+
+            if (APPS_SCRIPT_WEB_APP_URL === "YOUR_DEPLOYED_APPS_SCRIPT_URL_HERE") {
+                dot.style.backgroundColor = "var(--neon-orange)";
+                message.innerText = "Offline Mode: Kulang ang Web App URL.";
+                message.style.color = "var(--neon-orange)";
+                return;
+            }
+
+            fetch(APPS_SCRIPT_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dataPayload)
+            })
+            .then(function() {
+                dot.style.backgroundColor = "var(--neon-green)";
+                message.innerText = "✓ Matagumpay na naisave sa Google Sheet!";
+                message.style.color = "var(--neon-green)";
+            })
+            .catch(function(error) {
+                console.error("Error:", error);
+                dot.style.backgroundColor = "var(--neon-red)";
+                message.innerText = "Error sa koneksyon ng server.";
+                message.style.color = "var(--neon-red)";
+            });
+        }
+    </script>
+</body>
+</html>
